@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BurgerVerse | Bite into Happiness</title>
+    <meta name="description"
+        content="Handcrafted gourmet burgers, loaded with flavor and grilled to perfection. Order the best burgers in town.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Critical CSS or Loaders */
+        body {
+            margin: 0;
+            background: #0f0f0f;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #0f0f0f;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loader-icon {
+            font-size: 3rem;
+            color: #ffc107;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loader">
+        <i class="ri-goblet-fill loader-icon"></i> <!-- Placeholder icon, changed in JS or CSS -->
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="ri-restaurant-2-fill logo-icon"></i>
+                <span>Burger<span class="highlight">Verse</span></span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#menu" class="btn btn-primary nav-btn">Order Now</a>
+
+            <div class="hamburger">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-sticky">
+            <div class="hero-image-wrapper">
+                <canvas id="hero-canvas"></canvas>
+            </div>
+            <div class="hero-bg-overlay"></div>
+            <div class="container hero-container">
+                <div class="hero-content text-center mx-auto">
+                    <h1 class="hero-title">
+                        Bite Into <br> <span class="text-gradient">Happiness</span> 🍔
+                    </h1>
+                    <p class="hero-subtitle mx-auto">
+                        Handcrafted burgers, loaded with flavor, grilled to perfection.
+                        Experience the ultimate taste sensation.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#menu" class="btn btn-primary glow-effect">Order Now</a>
+                        <a href="#menu" class="btn btn-outline">View Menu</a>
+                    </div>
+                </div>
+                <!-- Image moved to background -->
+            </div>
+            <a href="#featured" class="scroll-down">
+                <i class="ri-arrow-down-line"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Featured Burgers -->
+    <section id="featured" class="section featured">
+        <div class="container">
+            <h2 class="section-title text-center">Featured <span class="highlight">Favorites</span></h2>
+            <div class="featured-grid">
+                <!-- Burger Card 1 -->
+                <div class="burger-card">
+                    <div class="card-image">
+                        <img src="assets/burger-1.png" alt="Classic Bacon Cheddar">
+                    </div>
+                    <div class="card-info">
+                        <h3>Bacon Cheddar Bliss</h3>
+                        <p>Smoky bacon, aged cheddar, arugula, secret sauce.</p>
+                        <div class="price-row">
+                            <span class="price">$12.99</span>
+                            <button class="btn-icon"><i class="ri-shopping-cart-line"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Burger Card 2 -->
+                <div class="burger-card">
+                    <div class="card-image">
+                        <img src="assets/burger-2.png" alt="Spicy Crispy Chicken">
+                    </div>
+                    <div class="card-info">
+                        <h3>Spicy Inferno</h3>
+                        <p>Crispy chicken, spicy slaw, jalapeños, fiery glaze.</p>
+                        <div class="price-row">
+                            <span class="price">$11.49</span>
+                            <button class="btn-icon"><i class="ri-shopping-cart-line"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Burger Card 3 -->
+                <div class="burger-card">
+                    <div class="card-image">
+                        <img src="assets/burger-3.png" alt="Double Smash">
+                    </div>
+                    <div class="card-info">
+                        <h3>The Smash King</h3>
+                        <p>Double patty, caramelized onions, melted gouda.</p>
+                        <div class="price-row">
+                            <span class="price">$14.99</span>
+                            <button class="btn-icon"><i class="ri-shopping-cart-line"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container about-container">
+            <div class="about-text">
+                <h2 class="section-title">Grilled with <span class="highlight">Passion</span></h2>
+                <p>
+                    At BurgerVerse, we believe every bite should be an experience.
+                    From our locally sourced premium beef to our artisanal buns baked daily,
+                    we verify every ingredient for freshness and quality.
+                </p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="ri-fire-fill feature-icon"></i>
+                        <span>Flame Grilled</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="ri-leaf-fill feature-icon"></i>
+                        <span>Fresh Ingredients</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="ri-heart-3-fill feature-icon"></i>
+                        <span>Made with Love</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="assets/about.png" alt="Grilling Burger on Flame" class="reveal-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section (Simplified for Demo) -->
+    <section id="menu" class="section menu">
+        <div class="container">
+            <h2 class="section-title text-center">Our <span class="highlight">Menu</span></h2>
+
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-category="all">All</button>
+                <button class="tab-btn" data-category="burgers">Burgers</button>
+                <button class="tab-btn" data-category="fries">Fries</button>
+                <button class="tab-btn" data-category="drinks">Drinks</button>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Dynamically populated or static for now -->
+                <!-- Reuse styles from featured but simpler list or grid -->
+                <div class="menu-item" data-category="burgers">
+                    <div class="menu-img"><img src="assets/burger-1.png"></div>
+                    <div class="menu-desc">
+                        <h4>Classic Burger</h4>
+                        <span>$10.99</span>
+                    </div>
+                    <button class="btn-add">+</button>
+                </div>
+                <div class="menu-item" data-category="fries">
+                    <div class="menu-img">
+                        <div class="placeholder-food">🍟</div>
+                    </div>
+                    <div class="menu-desc">
+                        <h4>Golden Fries</h4>
+                        <span>$4.99</span>
+                    </div>
+                    <button class="btn-add">+</button>
+                </div>
+                <div class="menu-item" data-category="burgers">
+                    <div class="menu-img"><img src="assets/burger-2.png"></div>
+                    <div class="menu-desc">
+                        <h4>Chicken Deluxe</h4>
+                        <span>$12.99</span>
+                    </div>
+                    <button class="btn-add">+</button>
+                </div>
+                <div class="menu-item" data-category="drinks">
+                    <div class="menu-img">
+                        <div class="placeholder-food">🥤</div>
+                    </div>
+                    <div class="menu-desc">
+                        <h4>Cola</h4>
+                        <span>$2.99</span>
+                    </div>
+                    <button class="btn-add">+</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section id="offers" class="section offers parallax-bg">
+        <div class="container offers-content text-center">
+            <span class="badge">Limited Time Deal</span>
+            <h2>Combo Madness</h2>
+            <p>Get a Free Shake with any Double Smash Burger!</p>
+            <div class="countdown" id="countdown">
+                <div><span id="hours">02</span>h</div>
+                <div><span id="minutes">45</span>m</div>
+                <div><span id="seconds">30</span>s</div>
+            </div>
+            <button class="btn btn-primary btn-large">Grab the Deal</button>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section reviews">
+        <div class="container">
+            <h2 class="section-title text-center">Customer <span class="highlight">Love</span></h2>
+            <div class="reviews-carousel">
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Best burger I've ever had. Truly juicy and flavorful!"</p>
+                    <div class="user-info">
+                        <div class="avatar">J</div>
+                        <span>James D.</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"The vibes are immaculate and the fries are crispy."</p>
+                    <div class="user-info">
+                        <div class="avatar">S</div>
+                        <span>Sarah L.</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Fast delivery and warm food. Highly recommended."</p>
+                    <div class="user-info">
+                        <div class="avatar">M</div>
+                        <span>Mike R.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <h3>BurgerVerse</h3>
+                <p>Taste the happiness.</p>
+            </div>
+            <div class="footer-socials">
+                <a href="#"><i class="ri-facebook-fill"></i></a>
+                <a href="#"><i class="ri-instagram-fill"></i></a>
+                <a href="#"><i class="ri-twitter-x-fill"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BurgerVerse. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
